@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Login</h2>
+<input id="usuario" placeholder="usuario">
+<input id="clave" placeholder="clave">
+<button id="btnLogin" onclick="login()">Ingresar</button>
+
+<div id="modulo" style="display:none;">
+    <button id="btnSolicitar" onclick="mostrarTipos()">Solicitar asistencia</button>
+
+    <div id="tipos" style="display:none;">
+        <button id="tipoAsistencia" onclick="mostrarFormulario()">Asistencia médica a domicilio</button>
+    </div>
+
+    <div id="formulario" style="display:none;">
+        <input id="direccion" placeholder="Dirección">
+        <button id="btnConfirmar" onclick="confirmar()">Confirmar</button>
+    </div>
+
+    <div id="resultado" style="display:none;">
+        Solicitud creada exitosamente
+    </div>
+</div>
+
+<script>
+    function login() {
+      document.getElementById("modulo").style.display = "block";
+    }
+
+    function mostrarTipos() {
+      document.getElementById("tipos").style.display = "block";
+    }
+
+    function mostrarFormulario() {
+      document.getElementById("formulario").style.display = "block";
+    }
+
+    function confirmar() {
+      document.getElementById("resultado").style.display = "block";
+    }
+</script>
+
+</body>
+</html>

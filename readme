@@ -1,0 +1,15 @@
+## Automatización Frontend - Playwright
+
+Se automatizó el flujo "Mi Asistencia" validando:
+
+- Ingreso al módulo
+- Visualización de estado en tiempo real
+- Validación de datos del profesional
+
+Se utilizó:
+- Playwright + TypeScript
+- Page Object Model
+- Fixtures
+- Mock de frontend
+
+Se implementó simulación de comportamiento dinámico para representar estados en tiempo real.
