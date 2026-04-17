@@ -1,37 +1,38 @@
-import { test, expect } from '../fixtures/test.fixture';
+import { test, expect } from '@playwright/test';
 
-test.describe('Mi Asistencia - Flujo QA', () => {
+test('Validar estado y datos del profesional', async ({ page }) => {
 
-  test('Validar ingreso, estado y profesional', async ({ asistenciaPage, page }) => {
+  await page.goto('file://' + process.cwd() + '/mock.html');
 
+  // Login
+  await page.fill('#usuario', 'test');
+  await page.fill('#clave', '123');
+  await page.click('#btnLogin');
 
-    await asistenciaPage.ingresarModulo();
+  // Validar estado visible
+  const estadoLocator = page.locator('#estado');
+  await expect(estadoLocator).toBeVisible();
 
+  const estadoInicial = await estadoLocator.textContent();
+  console.log("Estado inicial:", estadoInicial);
 
-    await expect(asistenciaPage.estado).toBeVisible();
+  expect(estadoInicial).toContain("En camino");
 
-    const estado = await asistenciaPage.obtenerEstado();
-    console.log("Estado:", estado);
+  // Validar datos profesional
+  const nombre = await page.locator('#nombre').textContent();
+  const placa = await page.locator('#placa').textContent();
 
-    expect(estado).not.toBeNull();
+  console.log("Nombre:", nombre);
+  console.log("Placa:", placa);
 
+  expect(nombre).toBe('Juan Pérez');
+  expect(placa).toBe('XYZ789');
 
-    const profesional = await asistenciaPage.obtenerDatosProfesional();
+  // Esperar cambio de estado
+  await page.waitForTimeout(4000);
 
-    console.log("Nombre:", profesional.nombre);
-    console.log("Placa:", profesional.placa);
+  const estadoFinal = await estadoLocator.textContent();
+  console.log("Estado final:", estadoFinal);
 
-    expect(profesional.nombre).toBe('Juan Pérez');
-    expect(profesional.placa).toBe('XYZ789');
-
-    const estadoInicial = await asistenciaPage.obtenerEstado();
-    expect(estadoInicial).toContain("En camino");
-
-
-    await page.waitForTimeout(4000);
-
-    const estadoFinal = await asistenciaPage.obtenerEstado();
-    expect(estadoFinal).toContain("Finalizado");
-  });
-
+  expect(estadoFinal).toContain("Finalizado");
 });

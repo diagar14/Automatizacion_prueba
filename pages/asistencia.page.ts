@@ -21,9 +21,10 @@ export class AsistenciaPage {
     await this.page.goto('file://' + process.cwd() + '/mock.html');
   }
 
-  async ingresarModulo() {
-    await this.btnMiAsistencia.click();
-  }
+   async ingresarModulo() {
+      await this.btnMiAsistencia.waitFor({ state: 'visible' });
+      await this.btnMiAsistencia.click();
+    }
 
   async obtenerEstado() {
     return await this.estado.textContent();

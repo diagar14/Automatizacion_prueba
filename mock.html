@@ -8,6 +8,19 @@
 <button id="btnLogin" onclick="login()">Ingresar</button>
 
 <div id="modulo" style="display:none;">
+
+    <h3>Mi Asistencia</h3>
+
+    <!-- Estado -->
+    <div id="estado" style="display:none;">En camino</div>
+
+    <!-- Profesional -->
+    <div id="profesional" style="display:none;">
+        <p>Nombre: <span id="nombre">Juan Pérez</span></p>
+        <p>Placa: <span id="placa">XYZ789</span></p>
+    </div>
+
+    <!-- Flujo de solicitud -->
     <button id="btnSolicitar" onclick="mostrarTipos()">Solicitar asistencia</button>
 
     <div id="tipos" style="display:none;">
@@ -22,23 +35,33 @@
     <div id="resultado" style="display:none;">
         Solicitud creada exitosamente
     </div>
+
 </div>
 
 <script>
     function login() {
-      document.getElementById("modulo").style.display = "block";
+        document.getElementById("modulo").style.display = "block";
+
+        // Mostrar estado y profesional
+        document.getElementById("estado").style.display = "block";
+        document.getElementById("profesional").style.display = "block";
+
+        // Simular cambio de estado
+        setTimeout(() => {
+            document.getElementById("estado").innerText = "Finalizado";
+        }, 3000);
     }
 
     function mostrarTipos() {
-      document.getElementById("tipos").style.display = "block";
+        document.getElementById("tipos").style.display = "block";
     }
 
     function mostrarFormulario() {
-      document.getElementById("formulario").style.display = "block";
+        document.getElementById("formulario").style.display = "block";
     }
 
     function confirmar() {
-      document.getElementById("resultado").style.display = "block";
+        document.getElementById("resultado").style.display = "block";
     }
 </script>
 

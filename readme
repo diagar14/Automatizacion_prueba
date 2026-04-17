@@ -13,3 +13,13 @@ Se utilizó:
 - Mock de frontend
 
 Se implementó simulación de comportamiento dinámico para representar estados en tiempo real.
+
+
+### Playwright
+- Ejecución exitosa de pruebas automatizadas
+
+### JMeter
+- Prueba de carga ejecutada (ver PDF)
+
+### Postman
+- Validación de endpoint realizada
